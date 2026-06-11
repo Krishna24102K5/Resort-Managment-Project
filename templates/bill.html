@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Resort Invoice</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<section class="bill-section">
+
+<div class="bill-container">
+
+<!-- TOP -->
+
+<div class="bill-top">
+
+<div>
+
+<p class="bill-tag">
+✦ PARADISE SHORES RESORT ✦
+</p>
+
+<h1 class="bill-title">
+Booking Invoice
+</h1>
+
+<p class="bill-id">
+Booking ID :
+PSR{{ range(1000,9999) | random }}
+</p>
+
+</div>
+
+<div class="bill-status">
+
+Confirmed
+
+</div>
+
+</div>
+
+<!-- GUEST DETAILS -->
+
+<div class="bill-grid">
+
+<div class="bill-card">
+
+<h3>Guest Details</h3>
+
+<p>
+<strong>Name:</strong>
+{{ full_name }}
+</p>
+
+<p>
+<strong>Email:</strong>
+{{ email }}
+</p>
+
+<p>
+<strong>Room:</strong>
+{{ room_type }} (₹{{ room_price }} / night)
+</p>
+
+<p>
+<strong>Nights:</strong>
+{{ nights }}
+</p>
+
+</div>
+
+<div class="bill-card">
+
+<h3>Stay Details</h3>
+
+<p>
+<strong>Check In:</strong>
+{{ checkin }}
+</p>
+
+<p>
+<strong>Check Out:</strong>
+{{ checkout }}
+</p>
+
+</div>
+
+</div>
+
+<!-- ROOM -->
+
+<div class="bill-box">
+
+<h2>Room Charges</h2>
+
+<div class="bill-row">
+
+<span>
+{{ room_type }} x {{ nights }} nights
+{% if package_name and package_price > 0 %}
+<small style="color:#28a745;">(Included in {{ package_name }})</small>
+{% endif %}
+</span>
+
+<span>
+{% if package_name and package_price > 0 %}
+<del style="color:#888;">₹{{ room_price * nights }}</del>
+<span style="color:#28a745;">Included</span>
+{% else %}
+₹{{ room_price * nights }}
+{% endif %}
+</span>
+
+</div>
+
+</div>
+
+<!-- PACKAGE -->
+
+<div class="bill-box">
+
+<h2>Package</h2>
+
+<div class="bill-row">
+
+<span>
+{{ package_name }}
+</span>
+
+<span>
+₹{{ package_price }}
+</span>
+
+</div>
+
+</div>
+
+<!-- ACTIVITY -->
+
+<div class="bill-box">
+
+<h2>Activities</h2>
+
+<div class="bill-row">
+
+<span>
+{{ activity_name }}
+</span>
+
+<span>
+₹{{ activity_price }}
+</span>
+
+</div>
+
+</div>
+
+<!-- FOOD ORDERS -->
+
+{% if food_total > 0 %}
+<div class="bill-box">
+
+<h2>Food & Dining</h2>
+
+<div class="bill-row">
+
+<span>
+In-Resort Food Orders
+</span>
+
+<span>
+₹{{ food_total }}
+</span>
+
+</div>
+
+</div>
+{% endif %}
+
+<!-- REQUESTS -->
+
+<div class="bill-box">
+
+<h2>Special Requests</h2>
+
+<p class="special-request">
+
+{{ requests_text }}
+
+</p>
+
+</div>
+
+<!-- TOTALS -->
+
+<div class="bill-total-box">
+
+<div class="bill-row">
+
+<span>Room Charges ({{ nights }} nights)</span>
+
+<span>
+{% if package_name and package_price > 0 %}
+<del style="color:#888;">₹{{ room_price * nights }}</del>
+<span style="color:#28a745;">Included</span>
+{% else %}
+₹{{ room_price * nights }}
+{% endif %}
+</span>
+
+</div>
+
+{% if package_name and package_price > 0 %}
+<div class="bill-row">
+
+<span>{{ package_name }} Package</span>
+
+<span>
+₹{{ package_price }}
+</span>
+
+</div>
+{% endif %}
+
+<div class="bill-row">
+
+<span>Activities</span>
+
+<span>
+₹{{ activity_price }}
+</span>
+
+</div>
+
+{% if food_total > 0 %}
+<div class="bill-row">
+
+<span>Food & Dining</span>
+
+<span>
+₹{{ food_total }}
+</span>
+
+</div>
+{% endif %}
+
+<div class="bill-row">
+
+<span>Subtotal</span>
+
+<span>
+₹{{ subtotal }}
+</span>
+
+</div>
+
+{% if discount_amount > 0 %}
+<div class="bill-row" style="color:#28a745;">
+
+<span>Early Bird Discount</span>
+
+<span>
+-₹{{ discount_amount }}
+</span>
+
+</div>
+{% endif %}
+
+<div class="bill-row">
+
+<span>GST (18%)</span>
+
+<span>
+₹{{ gst }}
+</span>
+
+</div>
+
+<hr>
+
+<div class="bill-row final-total">
+
+<span>Total Amount</span>
+
+<span>
+₹{{ final_total }}
+</span>
+
+</div>
+
+</div>
+
+<!-- BUTTON -->
+
+<button class="bill-btn">
+
+Proceed To Payment
+
+</button>
+
+</div>
+
+</section>
+
+</body>
+
+</html>

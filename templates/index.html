@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Paradise Shores Beach Resort</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-umbrella-beach"></i>
+      Paradise Shores
+    </a>
+
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="#home">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#rooms">Rooms</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#packages">Packages</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#activities">Activities</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#food-dining">Food & Dining</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/my-bookings">My Bookings</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#booking">Booking</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#contact">Contact</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/logout" style="color:#c6a567 !important;"><i class="fas fa-sign-out-alt"></i></a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>
+
+<!-- =========================================
+     HERO SECTION
+========================================= -->
+
+<section class="hero-section" id="home">
+
+  <div class="hero-slider">
+
+    <div class="hero-slide active"
+      style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80')">
+    </div>
+
+    <div class="hero-slide"
+      style="background-image:url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1920&q=80')">
+    </div>
+
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+
+    <div class="row align-items-center w-100">
+
+      <!-- LEFT -->
+
+      <div class="col-lg-7">
+
+        <div class="hero-text">
+
+          <p class="hero-eyebrow">
+            ✦ LUXURY BEACH RESORT ✦
+          </p>
+
+          <h1 class="hero-title">
+            Experience <em>Paradise</em><br>
+            at Paradise Shores
+          </h1>
+
+          <p class="hero-subtitle">
+            Discover luxury oceanfront villas, tropical adventures,
+            world-class dining, and unforgettable sunsets.
+          </p>
+
+          <div class="hero-ctas">
+
+            <a href="#booking" class="btn btn-gold">
+              Book Your Stay
+            </a>
+
+            <a href="#rooms" class="btn btn-glass">
+              Explore Rooms
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="col-lg-5 d-flex justify-content-center">
+
+        <div class="hero-booking-card">
+
+  <form action="/availability" method="POST">
+
+    <h4 class="booking-card-title">
+      Quick Booking
+    </h4>
+
+    <div class="booking-field">
+
+      <label>Check In</label>
+
+      <input
+        type="date"
+        name="check_in"
+        required>
+
+    </div>
+
+    <div class="booking-field">
+
+      <label>Check Out</label>
+
+      <input
+        type="date"
+        name="check_out"
+        required>
+
+    </div>
+
+    <div class="booking-field">
+
+      <label>Guests</label>
+
+      <select
+name="guests"
+class="form-select"
+required>
+
+<option disabled selected>
+Number Of Guests
+</option>
+
+<option value="1">1 Guest</option>
+<option value="2">2 Guests</option>
+<option value="3">3 Guests</option>
+<option value="4">4 Guests</option>
+<option value="5">5 Guests</option>
+
+</select>
+
+    </div>
+
+    <button type="submit" class="btn btn-gold w-100">
+
+      Check Availability
+
+    </button>
+
+  </form>
+
+</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     STATS
+========================================= -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="stats-grid">
+
+      <div class="stat-item">
+        <div class="stat-number">2500+</div>
+        <p>Happy Guests</p>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number">48</div>
+        <p>Luxury Suites</p>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number">15</div>
+        <p>Awards Won</p>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <p>Satisfaction</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     ROOMS
+========================================= -->
+
+<!-- =========================================
+     ROOMS
+========================================= -->
+
+<section class="section" id="rooms">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <p class="section-eyebrow">
+        ✦ LUXURY ACCOMMODATION ✦
+      </p>
+
+      <h2 class="section-title">
+        Our <em>Rooms & Villas</em>
+      </h2>
+
+      <p class="section-desc">
+        Stay in beautifully designed suites and villas
+        with breathtaking luxury resort experiences.
+      </p>
+
+    </div>
+
+       <div class="row g-4">
+
+  {% for room in rooms %}
+
+  <div class="col-lg-4 col-md-6">
+
+    <div class="room-card">
+
+      <div class="room-img-wrap">
+
+        {% if room[1] == "Ocean Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Ocean_Suite.jpeg') }}" alt="Ocean Suite" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80'">
+
+        {% elif room[1] == "Premium Ocean Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Premium_Ocean_Suite.jpeg') }}" alt="Premium Ocean Suite" onerror="this.src='https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80'">
+
+        {% elif room[1] == "Beach Villa" %}
+        <img src="{{ url_for('static', filename='images/rooms/Beach_Villa.jpeg') }}" alt="Beach Villa" onerror="this.src='https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80'">
+
+        {% elif room[1] == "Luxury Beach Villa" %}
+        <img src="{{ url_for('static', filename='images/rooms/Luxury_Beach_Villa.jpeg') }}" alt="Luxury Beach Villa" onerror="this.src='https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80'">
+
+        {% elif room[1] == "Garden Villa" %}
+        <img src="{{ url_for('static', filename='images/rooms/Garden_Villa.jpeg') }}" alt="Garden Villa" onerror="this.src='https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80'">
+
+        {% elif room[1] == "Deluxe Cottage" %}
+        <img src="{{ url_for('static', filename='images/rooms/Deluxe_Cottage.jpeg') }}" alt="Deluxe Cottage" onerror="this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80'">
+
+        {% elif room[1] == "Sea View Deluxe" %}
+        <img src="{{ url_for('static', filename='images/rooms/Sea_view_deluxe.jpeg') }}" alt="Sea View Deluxe" onerror="this.src='https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80'">
+
+        {% elif room[1] == "Family Suite" or room[1] == "Family suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Family_suite.jpeg') }}" alt="Family Suite" onerror="this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80'">
+
+        {% elif room[1] == "Honeymoon suite" or room[1] == "Honeymoon Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Honeymoon_suite.jpeg') }}" alt="Honeymoon Suite" onerror="this.src='https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?w=800&q=80'">
+
+        {% elif room[1] == "Executive suite" or room[1] == "Executive Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Executive_suite.jpg') }}" alt="Executive Suite" onerror="this.src='https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80'">
+
+        {% elif room[1] == "Standard Beach Room" or room[1] == "Standard Beach Rooms" %}
+        <img src="{{ url_for('static', filename='images/rooms/Standard_Beach_Rooms.jpeg') }}" alt="Standard Beach Room" onerror="this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80'">
+
+        {% elif room[1] == "Budget Rooms" or room[1] == "Budget Room" %}
+        <img src="{{ url_for('static', filename='images/rooms/Budget_Rooms.jpeg') }}" alt="Budget Room" onerror="this.src='https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80'">
+
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80">
+        {% endif %}
+
+      </div>
+
+      <div class="room-body">
+
+        <h3 class="room-name">
+          {{ room[1] }}
+        </h3>
+
+        <p class="room-desc">
+          {{ room[4] }}
+        </p>
+
+        <div class="mb-3">
+
+          <span class="badge bg-warning text-dark p-2">
+            Capacity: {{ room[3] }} Guests
+          </span>
+
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+
+          <div class="price-amt">
+            ₹{{ room[2] }}
+          </div>
+
+          <a href="/room-details/{{ room[0] }}">
+
+            <button class="btn btn-outline-gold">
+              View Details
+            </button>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {% endfor %}
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     PACKAGES
+========================================= -->
+
+<!-- =========================================
+     PACKAGES
+========================================= -->
+
+<section class="section" id="packages">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <p class="section-eyebrow">
+        ✦ EXCLUSIVE OFFERS ✦
+      </p>
+
+      <h2 class="section-title">
+        Luxury <em>Packages</em>
+      </h2>
+
+      <p class="section-desc">
+        Choose from our curated resort experiences
+        designed for unforgettable luxury escapes.
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+{% for package in packages %}
+
+<div class="col-lg-4 col-md-6">
+
+    <div class="package-card">
+
+        <div class="package-img">
+            {% if package[1] == "Romantic Getaway" %}
+            <img src="{{ url_for('static', filename='images/packages/Romantic_gateway.jpeg') }}" alt="Romantic Getaway" onerror="this.src='https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Family Fun Package" %}
+            <img src="{{ url_for('static', filename='images/packages/family_fun.jpeg') }}" alt="Family Fun Package" onerror="this.src='https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Solo Recharge" %}
+            <img src="{{ url_for('static', filename='images/packages/solo_recharger.jpeg') }}" alt="Solo Recharge" onerror="this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Adventure Duo" %}
+            <img src="{{ url_for('static', filename='images/packages/adventure_duo.jpeg') }}" alt="Adventure Duo" onerror="this.src='https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Luxury Honeymoon" %}
+            <img src="{{ url_for('static', filename='images/packages/luxury_honeymoon.jpeg') }}" alt="Luxury Honeymoon" onerror="this.src='https://images.unsplash.com/photo-1542314831-0680f505e456?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Friends Party Pack" %}
+            <img src="{{ url_for('static', filename='images/packages/friends_party_pack.jpeg') }}" alt="Friends Party Pack" onerror="this.src='https://images.unsplash.com/photo-1533174072545-e8d4aa97b5f4?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Wellness Retreat" %}
+            <img src="{{ url_for('static', filename='images/packages/wellness_treat.jpeg') }}" alt="Wellness Retreat" onerror="this.src='https://images.unsplash.com/photo-1544161515-4ab6c6f874f3?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Budget Stay" %}
+            <img src="{{ url_for('static', filename='images/packages/budget_stay.jpeg') }}" alt="Budget Stay" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25a1f4984?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Corporate Retreat" %}
+            <img src="{{ url_for('static', filename='images/packages/corporate_retreat.jpeg') }}" alt="Corporate Retreat" onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Kids Special Package" %}
+            <img src="{{ url_for('static', filename='images/packages/kids_special.jpeg') }}" alt="Kids Special Package" onerror="this.src='https://images.unsplash.com/photo-1596461404969-9c70acf9cda3?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Festival Special Stay" %}
+            <img src="{{ url_for('static', filename='images/packages/festival_special.jpeg') }}" alt="Festival Special Stay" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80'">
+            {% elif package[1] == "Luxury Family Escape" %}
+            <img src="{{ url_for('static', filename='images/packages/luxury_family_escape.jpeg') }}" alt="Luxury Family Escape" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80'">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
+            {% endif %}
+        </div>
+
+        <div class="package-body">
+
+            <span class="package-tag">
+                ★ Guest Favorite
+            </span>
+
+            <h3 class="pkg-name">
+                {{ package[1] }}
+            </h3>
+
+            <p class="package-mini-desc">
+                {{ package[3] }}
+            </p>
+
+            <div class="pkg-final">
+                ₹{{ package[2] }}
+            </div>
+
+            <a href="/package-details/{{ package[0] }}">
+
+                <button class="btn btn-gold w-100">
+                    Explore Package
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+<!-- =========================================
+     ACTIVITIES
+========================================= -->
+
+<!-- =========================================
+     ACTIVITIES
+========================================= -->
+
+<section class="section" id="activities">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <p class="section-eyebrow">
+        ✦ ADVENTURES ✦
+      </p>
+
+      <h2 class="section-title">
+        Resort <em>Activities</em>
+      </h2>
+
+      <p class="section-desc">
+        Experience unforgettable adventures and luxury
+        activities designed for relaxation and excitement.
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+{% for activity in activities %}
+
+<div class="col-lg-4 col-md-6">
+
+<a href="/activity-details/{{ activity[0] }}"
+class="activity-card">
+
+<div class="activity-img">
+{% if activity[1] == "Tyre Tumble" %}
+<img src="{{ url_for('static', filename='images/activities/Tyre_tumble.jpeg') }}" alt="Tyre Tumble" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80'">
+{% elif activity[1] == "Commando Net" %}
+<img src="{{ url_for('static', filename='images/activities/commando_net.jpeg') }}" alt="Commando Net" onerror="this.src='https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800&q=80'">
+{% elif activity[1] == "Horse Hurdles Activity" %}
+<img src="{{ url_for('static', filename='images/activities/Horse_hurdles.jpeg') }}" alt="Horse Hurdles" onerror="this.src='https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&q=80'">
+{% elif activity[1] == "Hanging Bamboo Air Walk" %}
+<img src="{{ url_for('static', filename='images/activities/Hanging_bamboo.jpeg') }}" alt="Hanging Bamboo" onerror="this.src='https://images.unsplash.com/photo-1534802046520-4f27db7f3ae5?w=800&q=80'">
+{% elif activity[1] == "Balancing Rope Bridge" %}
+<img src="{{ url_for('static', filename='images/activities/Balancing_Rope.jpeg') }}" alt="Balancing Rope" onerror="this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80'">
+{% elif activity[1] == "Segway Ride" %}
+<img src="{{ url_for('static', filename='images/activities/Segway_Ride.jpeg') }}" alt="Segway Ride" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25a1f4984?w=800&q=80'">
+{% elif activity[1] == "Beach Volleyball" %}
+<img src="{{ url_for('static', filename='images/activities/Beach_Volleyball.jpeg') }}" alt="Beach Volleyball" onerror="this.src='https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&q=80'">
+{% elif activity[1] == "Beach Bonfire Night" %}
+<img src="{{ url_for('static', filename='images/activities/Beach_bonfire_night.jpeg') }}" alt="Beach Bonfire Night" onerror="this.src='https://images.unsplash.com/photo-1517260739337-6799d239ce83?w=800&q=80'">
+{% else %}
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80">
+{% endif %}
+</div>
+
+<div class="activity-body">
+
+<h4>
+{{ activity[1] }}
+</h4>
+
+<p>
+{{ activity[3] }}
+</p>
+
+<div class="price-amt mt-3">
+₹{{ activity[2] }}
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     FOOD & DINING
+========================================= -->
+
+<style>
+#food-dining input[type="number"],
+#food-dining select {
+    color: #2c241b !important;
+    background: rgba(255,255,255,0.75) !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+    border-radius: 10px !important;
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+}
+#food-dining select option {
+    color: #2c241b;
+    background: white;
+}
+</style>
+
+<section class="section" id="food-dining">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <p class="section-eyebrow">
+        ✦ GOURMET EXPERIENCE ✦
+      </p>
+
+      <h2 class="section-title">
+        Food & <em>Dining</em>
+      </h2>
+
+      <p class="section-desc">
+        Savor world-class cuisine crafted by our master chefs.
+        From continental breakfast to grilled seafood dinner.
+      </p>
+
+    </div>
+
+    <!-- RESERVATION STATUS BANNER -->
+    {% if active_reservation %}
+    <div style="background: linear-gradient(135deg, #2c241b, #3d3228); color: white; padding: 22px 35px; border-radius: 20px; margin-bottom: 35px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+      <div>
+        <h4 style="font-family:'Playfair Display',serif; margin-bottom:6px;"><i class="fas fa-utensils"></i> Food Ordering is Open</h4>
+        <p style="margin:0; opacity:0.85; font-size:0.95rem;">
+          Your stay is active (Reservation #{{ active_reservation[0] }}). You can order food from today until {{ active_reservation[3] }}.
+        </p>
+      </div>
+      <span style="background:#28a745; padding:8px 20px; border-radius:50px; font-size:0.9rem; font-weight:600;"><i class="fas fa-check-circle"></i> Ordering Open</span>
+    </div>
+    {% elif upcoming_reservations %}
+    <div style="background: linear-gradient(135deg, #3d3228, #5a4d3f); color: white; padding: 22px 35px; border-radius: 20px; margin-bottom: 35px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+      <div>
+        <h4 style="font-family:'Playfair Display',serif; margin-bottom:6px;"><i class="fas fa-clock"></i> Food Ordering Opens on Check-In</h4>
+        <p style="margin:0; opacity:0.85; font-size:0.95rem;">
+          You have an upcoming stay on {{ upcoming_reservations[0][2] }}. Food ordering will be available from your check-in date through {{ upcoming_reservations[0][3] }}.
+        </p>
+      </div>
+      <span style="background:rgba(198,165,103,0.25); padding:8px 20px; border-radius:50px; font-size:0.9rem; font-weight:600;"><i class="fas fa-hourglass-half"></i> Opens {{ upcoming_reservations[0][2] }}</span>
+    </div>
+    {% else %}
+    <div style="background: #fff3cd; color: #856404; padding: 22px 30px; border-radius: 20px; margin-bottom: 35px;">
+      <h5 style="margin-bottom:8px;"><i class="fas fa-info-circle"></i> Food Ordering is Available During Your Stay</h5>
+      <p style="margin:0; font-size:0.95rem;">
+        You can order food from our gourmet menu starting from your check-in date until your check-out date.
+        <a href="/home#booking" style="color:#856404; text-decoration:underline; font-weight:600;">Book a room first</a> to enjoy in-resort dining.
+      </p>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+
+{% for item in menu_items %}
+
+<div class="col-lg-4 col-md-6">
+
+<div class="activity-card">
+
+<div class="activity-img">
+{% if item[2] == "Continental Breakfast" %}
+<img src="{{ url_for('static', filename='images/food/Continental_Breakfast.jpeg') }}" alt="Continental Breakfast" onerror="this.src='https://images.unsplash.com/photo-1533089862017-5614ecb352ae?w=800&q=80'">
+{% elif item[2] == "Grilled Seafood Platter" %}
+<img src="{{ url_for('static', filename='images/food/Grilled_seafood_platter.jpeg') }}" alt="Grilled Seafood" onerror="this.src='https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=800&q=80'">
+{% elif item[2] == "Veg Thai Green Curry" %}
+<img src="{{ url_for('static', filename='images/food/Veg_thai_cury.jpeg') }}" alt="Veg Thai Curry" onerror="this.src='https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=800&q=80'">
+{% elif item[2] == "Club Sandwich" %}
+<img src="{{ url_for('static', filename='images/food/Clubsandwich.jpeg') }}" alt="Club Sandwich" onerror="this.src='https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80'">
+{% elif item[2] == "Mango Cheesecake" %}
+<img src="{{ url_for('static', filename='images/food/Mango_cheesecake.jpeg') }}" alt="Mango Cheesecake" onerror="this.src='https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80'">
+{% elif item[2] == "Fresh Coconut Water" %}
+<img src="{{ url_for('static', filename='images/food/Coconut_water.jpeg') }}" alt="Coconut Water" onerror="this.src='https://images.unsplash.com/photo-1536657464919-892534f60d6e?w=800&q=80'">
+{% elif item[2] == "Masala Dosa" %}
+<img src="{{ url_for('static', filename='images/food/Masala_Dosa.jpeg') }}" alt="Masala Dosa" onerror="this.src='https://images.unsplash.com/photo-1665667104353-3e3bf1d2f57e?w=800&q=80'">
+{% elif item[2] == "Paneer Butter Masala" %}
+<img src="{{ url_for('static', filename='images/food/Paneer_butter_masala.jpeg') }}" alt="Paneer Butter Masala" onerror="this.src='https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&q=80'">
+{% elif item[2] == "Cold Coffee" %}
+<img src="{{ url_for('static', filename='images/food/Cold_Coffee.jpeg') }}" alt="Cold Coffee" onerror="this.src='https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80'">
+{% else %}
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80">
+{% endif %}
+</div>
+
+<div class="activity-body">
+
+<h4>{{ item[2] }}</h4>
+
+<p>{{ item[4] }}</p>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+
+<div class="price-amt">₹{{ item[3] }}</div>
+
+<span class="badge bg-warning text-dark">{{ item[1] }}</span>
+
+</div>
+
+{% if active_reservation %}
+
+<form action="/place-food-order" method="POST" class="mt-3">
+
+<input type="hidden" name="item_id" value="{{ item[0] }}">
+
+<div class="row g-2">
+
+<div class="col-4">
+
+<input type="number" name="quantity" value="1" min="1" max="10" required>
+
+</div>
+
+<div class="col-8">
+
+<select name="order_type" required>
+
+<option value="restaurant">Restaurant</option>
+<option value="room_service">Room Service (+₹150)</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button type="submit" class="btn btn-gold w-100 mt-2" style="padding:10px; font-size:0.9rem;">
+<i class="fas fa-plus"></i> Order Now
+</button>
+
+</form>
+
+{% else %}
+
+<p class="mt-3" style="font-size:0.85rem; color:#888;">
+
+{% if session.user_id %}
+
+<i class="fas fa-info-circle"></i> Book a stay to order
+
+{% else %}
+
+<i class="fas fa-lock"></i> <a href="/" style="color:#c6a567;">Login</a> to order
+
+{% endif %}
+
+</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     BOOKING
+========================================= -->
+
+<section class="section booking-section" id="booking">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <p class="section-eyebrow">
+        ✦ RESERVE NOW ✦
+      </p>
+
+      <h2 class="section-title">
+        Online <em>Booking</em>
+      </h2>
+
+    </div>
+
+    <div class="booking-wrapper">
+
+      <div class="row">
+
+        <div class="col-lg-12">
+
+          <div class="booking-form-col">
+
+            <form action="/book" method="POST">
+
+  <div class="row g-4">
+
+    <!-- FULL NAME -->
+
+    <div class="col-md-6">
+
+      <input
+        type="text"
+        name="name"
+        class="form-control"
+        placeholder="Full Name"
+        value="{{ session.user_name if session.user_name else '' }}"
+        required>
+
+    </div>
+
+    <!-- EMAIL -->
+
+    <div class="col-md-6">
+
+      <input
+        type="email"
+        name="email"
+        class="form-control"
+        placeholder="Email Address"
+        value="{{ session.user_email if session.user_email else '' }}"
+        required>
+
+    </div>
+
+    <!-- CHECK IN -->
+
+    <div class="col-md-6">
+
+      <label style="color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:6px; display:block;">Check In Date</label>
+
+      <input
+        type="date"
+        name="check_in"
+        class="form-control"
+        required>
+
+    </div>
+
+    <!-- CHECK OUT -->
+
+    <div class="col-md-6">
+
+      <label style="color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:6px; display:block;">Check Out Date</label>
+
+      <input
+        type="date"
+        name="check_out"
+        class="form-control"
+        required>
+
+    </div>
+
+    <!-- ROOM SELECTION -->
+
+    <div class="col-md-12">
+
+      <label style="color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:6px; display:block;">Select Room (or choose a Package below)</label>
+
+      <select
+        name="room_id"
+        class="form-select">
+
+        <option disabled selected>
+Choose Your Room
+</option>
+
+        {% for room in rooms %}
+
+        <option value="{{ room[0] }}">
+
+          {{ room[1] }} — ₹{{ room[2] }} / night ({{ room[3] }} Guests)
+
+        </option>
+
+        {% endfor %}
+
+      </select>
+
+      <p style="color:rgba(255,255,255,0.6); font-size:0.8rem; margin-top:6px; margin-bottom:0;">
+        <i class="fas fa-info-circle"></i> If you select a package, the room will be auto-assigned from the package.
+      </p>
+
+    </div>
+
+    <!-- PACKAGES -->
+
+    <div class="col-md-6">
+
+      <label style="color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:6px; display:block;">Package (Optional)</label>
+
+      <select
+        name="package_id"
+        class="form-select">
+
+        <option disabled selected>
+Select Package
+</option>
+
+        {% for package in packages %}
+
+        <option value="{{ package[0] }}">
+
+          {{ package[1] }} — ₹{{ package[2] }}
+
+        </option>
+
+        {% endfor %}
+
+      </select>
+
+    </div>
+
+    <!-- GUESTS -->
+
+    <div class="col-md-6">
+
+      <label style="color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:6px; display:block;">Number of Guests</label>
+
+      <select
+name="guests"
+class="form-select"
+required>
+
+<option disabled selected>
+Select Guests
+</option>
+
+<option value="1">1 Guest</option>
+<option value="2">2 Guests</option>
+<option value="3">3 Guests</option>
+<option value="4">4 Guests</option>
+<option value="5">5 Guests</option>
+
+</select>
+
+    </div>
+
+    <!-- ACTIVITIES -->
+
+    <div class="col-md-12">
+
+      <label style="color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:6px; display:block;">Activity (Optional)</label>
+
+      <select
+        name="activity_id"
+        class="form-select">
+
+        <option disabled selected>
+Select Activity
+</option>
+
+        {% for activity in activities %}
+
+        <option value="{{ activity[0] }}">
+
+          {{ activity[1] }} — ₹{{ activity[2] }}
+
+        </option>
+
+        {% endfor %}
+
+      </select>
+
+    </div>
+    <p class="activity-note">
+
+  Note: Resort packages already include standard activities and amenities. Additional selections will be treated as premium add-on experiences.
+
+</p>
+
+    <!-- SPECIAL REQUEST -->
+
+    <div class="col-12">
+
+      <label style="color:rgba(255,255,255,0.8); font-size:0.9rem; margin-bottom:6px; display:block;">Special Requests (Optional)</label>
+
+      <textarea
+rows="5"
+name="requests"
+class="form-control"
+placeholder="Any special requests for your stay..."></textarea>
+
+    </div>
+
+    <!-- SUBMIT -->
+
+    <div class="col-12">
+
+      <button type="submit" class="btn btn-gold w-100">
+
+        Confirm Reservation
+
+      </button>
+
+    </div>
+
+  </div>
+
+</form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     CONTACT
+========================================= -->
+
+<section class="section" id="contact">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <p class="section-eyebrow">
+        ✦ CONTACT US ✦
+      </p>
+
+      <h2 class="section-title">
+        Get In <em>Touch</em>
+      </h2>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-lg-4">
+
+        <div class="room-card p-4">
+
+          <h4>Location</h4>
+
+          <p class="room-desc">
+            Paradise Shores Resort,
+            Calangute Beach, Goa, India
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <div class="room-card p-4">
+
+          <h4>Email</h4>
+
+          <p class="room-desc">
+            reservations@paradiseshores.com
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <div class="room-card p-4">
+
+          <h4>Phone</h4>
+
+          <p class="room-desc">
+            +91 9876543210
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+  <div class="container text-center">
+
+    <h2 class="mb-4">
+      Paradise Shores
+    </h2>
+
+    <div class="footer-socials justify-content-center mb-4">
+
+      <a href="#">
+        <i class="fab fa-instagram"></i>
+      </a>
+
+      <a href="#">
+        <i class="fab fa-facebook"></i>
+      </a>
+
+      <a href="#">
+        <i class="fab fa-twitter"></i>
+      </a>
+
+    </div>
+
+    <p>
+      © 2026 Paradise Shores Resort. All Rights Reserved.
+    </p>
+
+  </div>
+
+</footer>
+
+<!-- =========================================
+     SCRIPTS
+========================================= -->
+
+<script>
+
+/* HERO SLIDER */
+
+const slides = document.querySelectorAll(".hero-slide");
+
+let current = 0;
+
+setInterval(() => {
+
+  slides[current].classList.remove("active");
+
+  current = (current + 1) % slides.length;
+
+  slides[current].classList.add("active");
+
+}, 4000);
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ activity[1] }}</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<section class="activity-details-section">
+
+<div class="activity-details-container">
+
+    <!-- HERO -->
+
+    <div class="activity-hero">
+
+        <div class="activity-left">
+
+            <p class="activity-tag">
+                ✦ LUXURY EXPERIENCE ✦
+            </p>
+
+            <h1 class="activity-main-title">
+                {{ activity[1] }}
+            </h1>
+
+            <p class="activity-main-desc">
+                {{ activity[3] }}
+            </p>
+
+        </div>
+
+        <div class="activity-price-box">
+
+            ₹{{ activity[2] }}
+
+            <span>Per Person</span>
+
+        </div>
+
+    </div>
+
+    <!-- IMAGE -->
+
+    <div class="activity-banner">
+        {% if activity[1] == "Tyre Tumble" %}
+        <img src="{{ url_for('static', filename='images/activities/Tyre_tumble.jpeg') }}" alt="Tyre Tumble" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% elif activity[1] == "Commando Net" %}
+        <img src="{{ url_for('static', filename='images/activities/commando_net.jpeg') }}" alt="Commando Net" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% elif activity[1] == "Horse Hurdles Activity" %}
+        <img src="{{ url_for('static', filename='images/activities/Horse_hurdles.jpeg') }}" alt="Horse Hurdles" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% elif activity[1] == "Hanging Bamboo Air Walk" %}
+        <img src="{{ url_for('static', filename='images/activities/Hanging_bamboo.jpeg') }}" alt="Hanging Bamboo" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% elif activity[1] == "Balancing Rope Bridge" %}
+        <img src="{{ url_for('static', filename='images/activities/Balancing_Rope.jpeg') }}" alt="Balancing Rope" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% elif activity[1] == "Segway Ride" %}
+        <img src="{{ url_for('static', filename='images/activities/Segway_Ride.jpeg') }}" alt="Segway Ride" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% elif activity[1] == "Beach Volleyball" %}
+        <img src="{{ url_for('static', filename='images/activities/Beach_Volleyball.jpeg') }}" alt="Beach Volleyball" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% elif activity[1] == "Beach Bonfire Night" %}
+        <img src="{{ url_for('static', filename='images/activities/Beach_bonfire_night.jpeg') }}" alt="Beach Bonfire Night" onerror="this.src='{{ url_for('static', filename='images/beach.jpg') }}'">
+        {% else %}
+        <img src="{{ url_for('static', filename='images/beach.jpg') }}">
+        {% endif %}
+    </div>
+
+    <!-- QUICK INFO -->
+
+    <div class="activity-info-grid">
+
+        <div class="activity-info-card">
+            <i class="fas fa-clock"></i>
+            <h3>2 Hours</h3>
+            <p>Duration</p>
+        </div>
+
+        <div class="activity-info-card">
+            <i class="fas fa-user-group"></i>
+            <h3>2-10 Guests</h3>
+            <p>Group Size</p>
+        </div>
+
+        <div class="activity-info-card">
+            <i class="fas fa-shield-heart"></i>
+            <h3>100%</h3>
+            <p>Safety Guided</p>
+        </div>
+
+        <div class="activity-info-card">
+            <i class="fas fa-star"></i>
+            <h3>Premium</h3>
+            <p>Luxury Experience</p>
+        </div>
+
+    </div>
+
+    <!-- OVERVIEW -->
+
+   <div class="activity-content-block">
+
+<h2>Experience Overview</h2>
+
+{% if activity[1] == "Tyre Tumble" %}
+
+<p>
+Fun-filled balancing and rolling adventure designed for
+families, kids and groups looking for energetic tropical
+resort entertainment with complete safety guidance.
+</p>
+
+{% elif activity[1] == "Commando Net" %}
+
+<p>
+Challenge yourself with thrilling rope climbing and obstacle
+crossing experiences inspired by military adventure training
+in a premium tropical resort environment.
+</p>
+
+{% elif activity[1] == "Horse Hurdles Activity" %}
+
+<p>
+Enjoy luxury horse riding combined with exciting hurdle
+adventures crafted for guests who love premium outdoor
+thrill experiences and scenic tropical vibes.
+</p>
+
+{% elif activity[1] == "Hanging Bamboo Air Walk" %}
+
+<p>
+Walk across suspended bamboo pathways with breathtaking
+views and adrenaline-filled moments designed for adventure
+lovers seeking unforgettable tropical excitement.
+</p>
+
+{% elif activity[1] == "Balancing Rope Bridge" %}
+
+<p>
+Test your balance and coordination while enjoying a fun,
+interactive rope bridge challenge perfect for families,
+friends and outdoor adventure seekers.
+</p>
+
+{% elif activity[1] == "Segway Ride" %}
+
+<p>
+Enjoy smooth luxury Segway rides through scenic beachfront
+pathways with relaxing tropical surroundings and premium
+guided resort experiences.
+</p>
+
+{% elif activity[1] == "Beach Volleyball" %}
+
+<p>
+Play exciting volleyball matches on soft sandy beaches
+with friends and family while enjoying energetic tropical
+vacation entertainment.
+</p>
+
+{% elif activity[1] == "Beach Bonfire Night" %}
+
+<p>
+Relax beside a luxury beach bonfire with music, cozy
+ambiance and unforgettable tropical night experiences
+perfect for couples and groups.
+</p>
+
+{% endif %}
+
+</div>
+
+    <!-- HIGHLIGHTS -->
+
+    <div class="activity-content-block">
+
+        <h2>Experience Highlights</h2>
+
+        <div class="highlights-grid">
+
+{% if activity[1] == "Tyre Tumble" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Fun Family Activity</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Safe Guided Adventure</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Interactive Group Fun</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Kid Friendly Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Beachside Entertainment</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Perfect Vacation Activity</div>
+
+{% elif activity[1] == "Commando Net" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Rope Climbing Adventure</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Obstacle Course Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Strength & Balance Challenge</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Professional Safety Support</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Premium Outdoor Setup</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Thrill Seeker Favorite</div>
+
+{% elif activity[1] == "Horse Hurdles Activity" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Luxury Horse Riding</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Premium Adventure Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Guided Hurdle Challenges</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Scenic Tropical Environment</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Couple Friendly Activity</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Instagram-worthy Moments</div>
+
+{% elif activity[1] == "Hanging Bamboo Air Walk" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Suspended Bamboo Walk</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Height Adventure Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Thrilling Balance Challenge</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Scenic Resort Views</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Professional Safety Gear</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Luxury Outdoor Adventure</div>
+
+{% elif activity[1] == "Balancing Rope Bridge" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Fun Rope Bridge Walk</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Family Adventure Fun</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Tropical Outdoor Activity</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Guided Safety Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Group Friendly Entertainment</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Exciting Vacation Challenge</div>
+
+{% elif activity[1] == "Segway Ride" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Smooth Luxury Ride</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Scenic Beachfront Tour</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Beginner Friendly Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Modern Premium Adventure</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Relaxing Tropical Vibes</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Perfect For All Ages</div>
+
+{% elif activity[1] == "Beach Volleyball" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Beachside Sports Fun</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Team Match Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Friends & Family Activity</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Tropical Competition Fun</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Social Vacation Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Energetic Beach Entertainment</div>
+
+{% elif activity[1] == "Beach Bonfire Night" %}
+
+<div class="highlight-card"><i class="fas fa-check"></i> Luxury Beach Bonfire</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Romantic Night Experience</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Music & Relaxation</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Tropical Night Ambiance</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Couple & Group Friendly</div>
+<div class="highlight-card"><i class="fas fa-check"></i> Unforgettable Beach Memories</div>
+
+{% endif %}
+
+</div>
+
+    </div>
+
+    <!-- INCLUDED IN PACKAGES -->
+
+<div class="details-block">
+
+<h2>Included In Packages</h2>
+
+<div class="package-tags">
+
+{% if activity[0] == 1 %}
+
+<span>Family Fun Package</span>
+<span>Kids Special Package</span>
+<span>Budget Stay</span>
+<span>Festival Special Stay</span>
+
+{% elif activity[0] == 2 %}
+
+<span>Friends Party Pack</span>
+<span>Adventure Escape</span>
+<span>Family Fun Package</span>
+<span>Festival Special Stay</span>
+
+{% elif activity[0] == 3 %}
+
+<span>Luxury Family Escape</span>
+<span>Wellness Retreat</span>
+<span>Festival Special Stay</span>
+<span>Friends Party Pack</span>
+
+{% elif activity[0] == 4 %}
+
+<span>Romantic Getaway</span>
+<span>Luxury Family Escape</span>
+<span>Wellness Retreat</span>
+<span>Solo Recharge</span>
+
+{% elif activity[0] == 5 %}
+
+<span>Solo Recharge</span>
+<span>Adventure Escape</span>
+<span>Romantic Getaway</span>
+<span>Kids Special Package</span>
+
+{% elif activity[0] == 6 %}
+
+<span>Wellness Retreat</span>
+<span>Luxury Family Escape</span>
+<span>Romantic Getaway</span>
+<span>Friends Party Pack</span>
+
+{% elif activity[0] == 7 %}
+
+<span>Friends Party Pack</span>
+<span>Family Fun Package</span>
+<span>Kids Special Package</span>
+<span>Budget Stay</span>
+
+{% elif activity[0] == 8 %}
+
+<span>Romantic Getaway</span>
+<span>Wellness Retreat</span>
+<span>Luxury Family Escape</span>
+<span>Festival Special Stay</span>
+
+{% endif %}
+
+</div>
+
+</div>
+    <!-- CTA -->
+
+    <div class="activity-btn-wrap">
+
+        <a href="/home#booking">
+
+            <button class="btn btn-gold">
+                Reserve This Experience
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+</body>
+</html>

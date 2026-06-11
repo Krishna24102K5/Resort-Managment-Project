@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food & Dining — Paradise Shores</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+    .food-page-nav {
+      background: rgba(245,239,228,0.95);
+      backdrop-filter: blur(15px);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 1px solid rgba(198,165,103,0.15);
+    }
+    .food-page-nav a {
+      color: #2c241b;
+      text-decoration: none;
+      font-weight: 500;
+      margin-right: 25px;
+      transition: 0.3s;
+    }
+    .food-page-nav a:hover { color: #c6a567; }
+    .food-hero {
+      background: linear-gradient(to right, rgba(44,36,27,0.8), rgba(44,36,27,0.5)),
+                  url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0 80px;
+      color: white;
+      text-align: center;
+    }
+    .food-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      margin-bottom: 15px;
+    }
+    .food-hero p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: auto; }
+
+    .menu-card {
+      background: rgba(255,255,255,0.82);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: 0.35s ease;
+      height: 100%;
+      border: 1px solid rgba(198,165,103,0.15);
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+    .menu-img {
+      height: 180px;
+      overflow: hidden;
+    }
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.6s;
+    }
+    .menu-card:hover .menu-img img { transform: scale(1.08); }
+    .menu-body { padding: 24px; }
+    .menu-body h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #2c241b;
+      margin-bottom: 8px;
+    }
+    .menu-body p {
+      color: #6d6257;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .menu-price {
+      color: #c6a567;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .category-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #2c241b;
+      margin: 50px 0 25px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(198,165,103,0.25);
+    }
+    .category-title i {
+      color: #c6a567;
+      margin-right: 12px;
+    }
+    .order-form select,
+    .order-form input {
+      border-radius: 12px;
+      border: 1px solid rgba(198,165,103,0.3);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .order-form button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      background: #c6a567;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .order-form button:hover { background: #b89455; }
+
+    .reservation-banner {
+      background: linear-gradient(135deg, #2c241b, #3d3228);
+      color: white;
+      padding: 30px 40px;
+      border-radius: 24px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .reservation-banner h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 8px;
+    }
+    .reservation-banner span {
+      background: rgba(198,165,103,0.2);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+    }
+
+    .no-reservation {
+      background: #fff3cd;
+      color: #856404;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .orders-table {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .orders-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .orders-table th {
+      background: #2c241b;
+      color: white;
+      padding: 16px;
+      text-align: left;
+      font-weight: 500;
+    }
+    .orders-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .orders-table tr:last-child td { border-bottom: none; }
+    .badge-restaurant {
+      background: #d4edda;
+      color: #155724;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+    }
+    .badge-roomservice {
+      background: #cce5ff;
+      color: #004085;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+
+<body style="background:#f6f1e7;">
+
+<!-- NAVBAR -->
+<div class="food-page-nav">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <a href="/home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+    <div>
+      <a href="/home#rooms">Rooms</a>
+      <a href="/home#packages">Packages</a>
+      <a href="/home#activities">Activities</a>
+      <a href="/logout" style="color:#c6a567;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="food-hero">
+  <div class="container">
+    <h1>Food & Dining</h1>
+    <p>Experience world-class cuisine crafted by our master chefs. Order from your room or dine at our restaurant.</p>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container" style="padding: 60px 0;">
+
+  <!-- ACTIVE RESERVATION INFO -->
+  {% if active_reservation %}
+  <div class="reservation-banner">
+    <div>
+      <h3><i class="fas fa-utensils"></i> Active Reservation #{{ active_reservation[0] }}</h3>
+      <p style="margin:0; opacity:0.8;">
+        Check-in: {{ active_reservation[2] }} &nbsp;|&nbsp; Check-out: {{ active_reservation[3] }} &nbsp;|&nbsp; Status: {{ active_reservation[4] }}
+      </p>
+    </div>
+    <span><i class="fas fa-check-circle"></i> Ready to Order</span>
+  </div>
+  {% else %}
+  <div class="no-reservation">
+    <h4><i class="fas fa-info-circle"></i> No Active Reservation Found</h4>
+    <p class="mb-0">You need an active booking (check-in date started) to place food orders.</p>
+  </div>
+  {% endif %}
+
+  <!-- EXISTING ORDERS -->
+  {% if existing_orders %}
+  <h2 class="category-title"><i class="fas fa-receipt"></i> Your Orders</h2>
+  <div class="orders-table mb-5">
+    <table>
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Item</th>
+          <th>Category</th>
+          <th>Qty</th>
+          <th>Type</th>
+          <th>Surcharge</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in existing_orders %}
+        <tr>
+          <td>#{{ order[0] }}</td>
+          <td><strong>{{ order[1] }}</strong></td>
+          <td>{{ order[2] }}</td>
+          <td>{{ order[3] }}</td>
+          <td>
+            {% if order[4] == 'room_service' %}
+            <span class="badge-roomservice"><i class="fas fa-concierge-bell"></i> Room Service</span>
+            {% else %}
+            <span class="badge-restaurant"><i class="fas fa-utensils"></i> Restaurant</span>
+            {% endif %}
+          </td>
+          <td>{% if order[5] > 0 %}₹{{ order[5] }}{% else %}-{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <!-- MENU ITEMS BY CATEGORY -->
+  {% set categories = {} %}
+  {% for item in menu_items %}
+    {% if item[1] not in categories %}
+      {% set _ = categories.update({item[1]: []}) %}
+    {% endif %}
+    {% set _ = categories[item[1]].append(item) %}
+  {% endfor %}
+
+  {% for category, items in categories.items() %}
+    <h2 class="category-title">
+      {% if category == 'Breakfast' %}<i class="fas fa-coffee"></i>{% endif %}
+      {% if category == 'Lunch' %}<i class="fas fa-hamburger"></i>{% endif %}
+      {% if category == 'Dinner' %}<i class="fas fa-wine-glass-alt"></i>{% endif %}
+      {% if category == 'Room Service' %}<i class="fas fa-concierge-bell"></i>{% endif %}
+      {% if category == 'Dessert' %}<i class="fas fa-ice-cream"></i>{% endif %}
+      {% if category == 'Beverage' %}<i class="fas fa-glass-whiskey"></i>{% endif %}
+      {{ category }}
+    </h2>
+
+    <div class="row g-4 mb-5">
+      {% for item in items %}
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" alt="{{ item[2] }}">
+          </div>
+          <div class="menu-body">
+            <h4>{{ item[2] }}</h4>
+            <p>{{ item[4] }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="menu-price">₹{{ item[3] }}</div>
+            </div>
+
+            {% if active_reservation %}
+            <form action="/place-food-order" method="POST" class="order-form mt-3">
+              <input type="hidden" name="item_id" value="{{ item[0] }}">
+              <div class="row g-2">
+                <div class="col-4">
+                  <input type="number" name="quantity" value="1" min="1" max="10" required>
+                </div>
+                <div class="col-8">
+                  <select name="order_type" required>
+                    <option value="restaurant">Restaurant</option>
+                    <option value="room_service">Room Service (+₹150)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit"><i class="fas fa-plus"></i> Add Order</button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+</div>
+
+<footer style="padding: 60px 0 30px;">
+  <div class="container text-center">
+    <h2 class="mb-3" style="font-family:'Playfair Display',serif;">Paradise Shores</h2>
+    <p style="opacity:0.7;">© 2026 Paradise Shores Resort. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>{{ package[1] }}</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<section class="room-details-section">
+
+<!-- PACKAGE HERO IMAGE -->
+
+<div style="width:100%; height:450px; overflow:hidden; position:relative; margin-bottom:40px; border-radius:24px;">
+    {% if package[1] == "Romantic Getaway" %}
+    <img src="{{ url_for('static', filename='images/packages/Romantic_gateway.jpeg') }}" alt="Romantic Getaway" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Family Fun Package" %}
+    <img src="{{ url_for('static', filename='images/packages/family_fun.jpeg') }}" alt="Family Fun Package" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Solo Recharge" %}
+    <img src="{{ url_for('static', filename='images/packages/solo_recharger.jpeg') }}" alt="Solo Recharge" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Adventure Duo" %}
+    <img src="{{ url_for('static', filename='images/packages/adventure_duo.jpeg') }}" alt="Adventure Duo" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Luxury Honeymoon" %}
+    <img src="{{ url_for('static', filename='images/packages/luxury_honeymoon.jpeg') }}" alt="Luxury Honeymoon" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Friends Party Pack" %}
+    <img src="{{ url_for('static', filename='images/packages/friends_party_pack.jpeg') }}" alt="Friends Party Pack" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Wellness Retreat" %}
+    <img src="{{ url_for('static', filename='images/packages/wellness_treat.jpeg') }}" alt="Wellness Retreat" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Budget Stay" %}
+    <img src="{{ url_for('static', filename='images/packages/budget_stay.jpeg') }}" alt="Budget Stay" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Corporate Retreat" %}
+    <img src="{{ url_for('static', filename='images/packages/corporate_retreat.jpeg') }}" alt="Corporate Retreat" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Kids Special Package" %}
+    <img src="{{ url_for('static', filename='images/packages/kids_special.jpeg') }}" alt="Kids Special Package" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Festival Special Stay" %}
+    <img src="{{ url_for('static', filename='images/packages/festival_special.jpeg') }}" alt="Festival Special Stay" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% elif package[1] == "Luxury Family Escape" %}
+    <img src="{{ url_for('static', filename='images/packages/luxury_family_escape.jpeg') }}" alt="Luxury Family Escape" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'">
+    {% else %}
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80" style="width:100%; height:100%; object-fit:cover;">
+    {% endif %}
+</div>
+
+<div class="room-details-container">
+
+<!-- TOP -->
+
+<div class="room-top">
+
+<div>
+
+<p class="room-tag">
+✦ EXCLUSIVE PACKAGE ✦
+</p>
+
+<h1 class="room-main-title">
+{{ package[1] }}
+</h1>
+
+</div>
+
+<div class="room-price-box">
+
+<h3>₹{{ package[2] }}</h3>
+
+<span>Package Price</span>
+
+</div>
+
+</div>
+
+<!-- DESCRIPTION -->
+
+<div class="room-description">
+
+<h2>Package Overview</h2>
+
+{% if package[1] == "Romantic Getaway" %}
+
+<p>
+Experience the ultimate romantic escape with luxurious oceanfront stays, candlelight dining, private beach experiences, and unforgettable sunset moments designed specially for couples.
+</p>
+
+{% elif package[1] == "Family Fun Package" %}
+
+<p>
+Create unforgettable family memories with spacious luxury stays, beach adventures, exciting activities, buffet dining, and entertainment designed for all age groups.
+</p>
+
+{% elif package[1] == "Solo Recharge" %}
+
+<p>
+Relax, recharge, and reconnect with yourself through peaceful ocean views, wellness-inspired stays, tropical serenity, and calming luxury experiences.
+</p>
+
+{% elif package[1] == "Wellness Retreat" %}
+
+<p>
+A rejuvenating luxury retreat featuring wellness experiences, calming oceanfront stays, healthy gourmet dining, and peaceful tropical relaxation.
+</p>
+
+{% elif package[1] == "Adventure Escape" %}
+
+<p>
+Perfect for thrill seekers who love tropical adventures, outdoor activities, beach excitement, and unforgettable island experiences.
+</p>
+
+{% elif package[1] == "Luxury Honeymoon" %}
+
+<p>
+Celebrate romance in ultimate luxury with premium beachfront stays, candlelight dinners, tropical elegance, and unforgettable honeymoon experiences.
+</p>
+
+{% elif package[1] == "Friends Fiesta" %}
+
+<p>
+Enjoy exciting group vacations with luxury accommodations, fun beach activities, tropical nightlife, and unforgettable moments with friends.
+</p>
+
+{% elif package[1] == "Corporate Retreat" %}
+
+<p>
+A premium business and leisure experience designed for executives seeking elegance, comfort, luxury hospitality, and professional relaxation.
+</p>
+
+{% elif package[1] == "Beach Explorer" %}
+
+<p>
+Discover tropical paradise through beach adventures, scenic ocean stays, luxury comfort, and unforgettable island experiences.
+</p>
+
+{% elif package[1] == "Luxury Escape" %}
+
+<p>
+Indulge in the finest luxury experience with world-class accommodations, gourmet dining, private beach vibes, and tropical elegance.
+</p>
+
+{% elif package[1] == "Couple Paradise" %}
+
+<p>
+A dreamy tropical package for couples featuring romantic luxury stays, peaceful oceanfront experiences, and unforgettable private moments.
+</p>
+
+{% elif package[1] == "Island Adventure" %}
+
+<p>
+Explore the beauty of island life with tropical stays, exciting outdoor adventures, beach activities, and scenic luxury comfort.
+</p>
+
+{% else %}
+
+<p>
+Enjoy a premium tropical luxury experience with elegant accommodations, gourmet dining, and unforgettable beachfront hospitality.
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- INCLUDED ROOM -->
+
+<div class="details-block">
+
+<h2>Included Room</h2>
+
+<div class="luxury-grid">
+
+    <a href="/room-details/{{ package[3] }}" class="room-link-card">
+        {% if package[3] == "Ocean Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Ocean_Suite.jpeg') }}" alt="Ocean Suite" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80'">
+        {% elif package[3] == "Premium Ocean Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Premium_Ocean_Suite.jpeg') }}" alt="Premium Ocean Suite" onerror="this.src='https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80'">
+        {% elif package[3] == "Beach Villa" %}
+        <img src="{{ url_for('static', filename='images/rooms/Beach_Villa.jpeg') }}" alt="Beach Villa" onerror="this.src='https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80'">
+        {% elif package[3] == "Luxury Beach Villa" %}
+        <img src="{{ url_for('static', filename='images/rooms/Luxury_Beach_Villa.jpeg') }}" alt="Luxury Beach Villa" onerror="this.src='https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=800&q=80'">
+        {% elif package[3] == "Garden Villa" %}
+        <img src="{{ url_for('static', filename='images/rooms/Garden_Villa.jpeg') }}" alt="Garden Villa" onerror="this.src='https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80'">
+        {% elif package[3] == "Deluxe Cottage" %}
+        <img src="{{ url_for('static', filename='images/rooms/Deluxe_Cottage.jpeg') }}" alt="Deluxe Cottage" onerror="this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80'">
+        {% elif package[3] == "Sea View Deluxe" %}
+        <img src="{{ url_for('static', filename='images/rooms/Sea_view_deluxe.jpeg') }}" alt="Sea View Deluxe" onerror="this.src='https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80'">
+        {% elif package[3] == "Family Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Family_suite.jpeg') }}" alt="Family Suite" onerror="this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?w=800&q=80'">
+        {% elif package[3] == "Honeymoon Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Honeymoon_suite.jpeg') }}" alt="Honeymoon Suite" onerror="this.src='https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?w=800&q=80'">
+        {% elif package[3] == "Executive Suite" %}
+        <img src="{{ url_for('static', filename='images/rooms/Executive_suite.jpg') }}" alt="Executive Suite" onerror="this.src='https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80'">
+        {% elif package[3] == "Standard Beach Room" %}
+        <img src="{{ url_for('static', filename='images/rooms/Standard_Beach_Rooms.jpeg') }}" alt="Standard Beach Room" onerror="this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80'">
+        {% elif package[3] == "Budget Room" %}
+        <img src="{{ url_for('static', filename='images/rooms/Budget_Rooms.jpeg') }}" alt="Budget Room" onerror="this.src='https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80'">
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80">
+        {% endif %}
+        <div class="room-link-content">
+            <h3>{{ package[3] }}</h3>
+            <p>Included with this package</p>
+        </div>
+    </a>
+
+</div>
+
+</div>
+
+<!-- INCLUDED ACTIVITIES -->
+
+<div class="details-block">
+
+<h2>Included Activities</h2>
+
+<div class="package-tags" style="margin-bottom:40px;">
+
+{% if package[4] %}
+
+    {% for activity in package[4].split(',') %}
+
+    <span><i class="fas fa-check-circle"></i> {{ activity.strip() }}</span>
+
+    {% endfor %}
+
+{% else %}
+
+    <span><i class="fas fa-info-circle"></i> Standard resort activities included</span>
+
+{% endif %}
+
+</div>
+
+</div>
+<!-- PACKAGE INCLUDED BUFFET -->
+
+<div class="details-block">
+
+<h2><i class="fas fa-star" style="color:#c6a567;"></i> Included Package Buffet</h2>
+
+<p style="font-size:1.1rem; color:#5f564d; margin-bottom:25px; line-height:1.8;">
+    This package includes our specially curated buffet menu designed for your experience.
+</p>
+
+<div class="package-tags" style="margin-bottom:40px;">
+
+{% if package[5] %}
+
+    {% for buffet_item in package[5].split(',') %}
+
+    <span><i class="fas fa-utensils"></i> {{ buffet_item.strip() }}</span>
+
+    {% endfor %}
+
+{% else %}
+
+    <span><i class="fas fa-info-circle"></i> Standard buffet included</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- A LA CARTE MENU -->
+
+<div class="details-block">
+
+<h2>A La Carte Menu</h2>
+
+<p style="font-size:1.1rem; color:#5f564d; margin-bottom:25px; line-height:1.8;">
+    Explore our full range of gourmet dishes available during your stay.
+</p>
+
+<div class="luxury-grid">
+
+{% for item in menu_items %}
+
+<div class="luxury-card">
+
+    <h3>{{ item[2] }}</h3>
+
+    <p>{{ item[1] }}</p>
+
+    <span style="color:#c6a567; font-weight:700; font-size:1.2rem;">₹{{ item[3] }}</span>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- BOOK BUTTON -->
+
+<div class="book-room-btn-wrap">
+
+<a href="/home#booking">
+
+<button class="btn btn-gold">
+
+Book This Package
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+
+</html>
