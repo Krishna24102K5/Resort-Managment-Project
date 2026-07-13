@@ -11,7 +11,7 @@ app.secret_key = 'paradise-shores-secret-key-2026'
 
 connection = oracledb.connect(
     user="system",
-    password="NIDHIPATEL2206",
+    password="krishna24105",
     dsn="localhost:1521/FREE"
 )
 
